@@ -8,7 +8,7 @@
   },
   "id": "cnaroyuncu.gamemodetrainer",
   "name": "Gamemode Trainer",
-  "version": "v1.0.0",
+  "version": "v1.1.0",
   "developer": "CnarOyuncu",
-  "description": "A starter Geode mod project for Gamemode Trainer."
+  "description": "Practice Geometry Dash gamemodes with a trainer HUD and lives."
 }
