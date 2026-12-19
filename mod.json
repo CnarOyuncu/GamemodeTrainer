@@ -1,0 +1,14 @@
+{
+  "geode": "6.1.0",
+  "gd": {
+    "win": "2.2091",
+    "android": "2.2091",
+    "mac": "2.2091",
+    "ios": "2.2091"
+  },
+  "id": "cnaroyuncu.gamemodetrainer",
+  "name": "Gamemode Trainer",
+  "version": "v1.0.0",
+  "developer": "CnarOyuncu",
+  "description": "A starter Geode mod project for Gamemode Trainer."
+}
