@@ -32,8 +32,9 @@ the mod does not change Geometry Dash's orbs, stats, saves, or online records.
    `cmake --build --preset geode` in a terminal).
 
 CMake packages the built mod as a `.geode` file under `build/`. The project
-keeps C++ code in `src/`, mod metadata in `mod.json`, and bundled assets in
-`resources/`.
+keeps C++ code in `src/`, mod metadata in `mod.json`, bundled assets in
+`resources/`, and the Geode mod-list icon in the root `logo.png`. The editable
+icon artwork is in `logo.svg`.
 
 ## Install and run the mod
 
