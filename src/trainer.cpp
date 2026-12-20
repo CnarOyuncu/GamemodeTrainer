@@ -60,12 +60,14 @@ GJGameLevel* createTrainerLevel(int mode) {
     level->m_levelLength = GJGameLevel::getLengthKey(0, false);
     level->m_levelVersion = 1;
 
-    std::string data = "kA2,0,kA6,1,kA7,1,kA17,1,kA22,1;";
+    std::string data = "kA2,0,kA6,1,kA7,1,kA17,1,kA22,1,kA23,0;";
     int objectCount = 0;
     auto const addObject = [&](int id, int x, int y) {
         fmt::format_to(std::back_inserter(data), "1,{},2,{},3,{};", id, x, y);
         ++objectCount;
     };
+
+    addObject(31, 0, 105);
 
     if (MODE_PORTALS[mode] != 0) {
         addObject(MODE_PORTALS[mode], 90, 150);

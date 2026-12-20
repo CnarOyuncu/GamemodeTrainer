@@ -7,7 +7,8 @@ courses.
 
 1. Tap the green trainer button at the bottom-right of the main menu.
 2. Tap Cube, Ship, Ball, UFO, Wave, Robot, Spider, or Swing to immediately
-   enter that mode's built-in classic practice course.
+   enter that mode's built-in classic practice course. Each course has an
+   explicit Start Position on the opening runway.
 3. Play using the normal on-screen taps (or mouse clicks on desktop); hold
    where the selected gamemode requires it. Each course starts with a clear
    runway before its first obstacles.
