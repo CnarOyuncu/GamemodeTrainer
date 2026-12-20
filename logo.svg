@@ -1,37 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#112b72"/>
-      <stop offset="1" stop-color="#40106f"/>
+    <linearGradient id="green" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#b9ff53"/>
+      <stop offset=".52" stop-color="#57e51e"/>
+      <stop offset="1" stop-color="#159a23"/>
     </linearGradient>
-    <linearGradient id="face" x1="0" y1="0" x2="0.9" y2="1">
-      <stop offset="0" stop-color="#67f3ff"/>
-      <stop offset="1" stop-color="#1b9be0"/>
+    <linearGradient id="cube" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff47a"/>
+      <stop offset="1" stop-color="#ffc928"/>
     </linearGradient>
-    <linearGradient id="side" x1="0" y1="0" x2="0.8" y2="1">
-      <stop offset="0" stop-color="#b35cff"/>
-      <stop offset="1" stop-color="#7135d4"/>
-    </linearGradient>
-    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="10"/>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="9"/>
+      <feOffset dy="9"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
-  <rect x="14" y="14" width="484" height="484" rx="96" fill="#080d25" stroke="#f5d365" stroke-width="12"/>
-  <rect x="31" y="31" width="450" height="450" rx="78" fill="url(#bg)"/>
-  <path d="M56 365 Q128 314 191 358 T326 345 T461 351 V452 H56Z" fill="#102457" opacity=".8"/>
-  <path d="M66 386 Q124 333 183 378 T304 365 T443 369" fill="none" stroke="#4fe7fa" stroke-width="12" stroke-linecap="round"/>
-  <path d="M76 420 Q144 375 198 411 T322 400 T432 402" fill="none" stroke="#c76cff" stroke-width="8" stroke-linecap="round" opacity=".9"/>
-  <ellipse cx="256" cy="316" rx="128" ry="28" fill="#020617" opacity=".55" filter="url(#shadow)"/>
-  <g stroke="#11142f" stroke-width="16" stroke-linejoin="round">
-    <path d="M156 150 256 96 356 150 256 207Z" fill="#f7cf4a"/>
-    <path d="M156 150 256 207 256 325 156 267Z" fill="url(#face)"/>
-    <path d="M356 150 256 207 256 325 356 267Z" fill="url(#side)"/>
+  <circle cx="256" cy="256" r="238" fill="#141024"/>
+  <circle cx="256" cy="248" r="224" fill="#fff" stroke="#101018" stroke-width="14"/>
+  <circle cx="256" cy="248" r="202" fill="url(#green)" stroke="#171717" stroke-width="12"/>
+  <path d="M75 199a195 195 0 0 1 362-40" fill="none" stroke="#e1ffae" stroke-width="13" stroke-linecap="round" opacity=".8"/>
+  <g filter="url(#shadow)" stroke="#17151b" stroke-width="18" stroke-linejoin="round">
+    <path d="M168 167 256 128 344 167 344 289 256 337 168 289Z" fill="url(#cube)"/>
+    <path d="M256 128 344 167 256 212 168 167Z" fill="#fff185"/>
+    <path d="M168 167 256 212 256 337 168 289Z" fill="#ffdb39"/>
+    <path d="M344 167 256 212 256 337 344 289Z" fill="#f3a91a"/>
   </g>
-  <path d="m190 159 66-36 66 36-66 37Z" fill="none" stroke="#fff4b0" stroke-width="8" opacity=".8"/>
-  <path d="m187 187 53 30v72l-53-31Z" fill="none" stroke="#d8fbff" stroke-width="7" opacity=".75"/>
-  <path d="m325 187-53 30v72l53-31Z" fill="none" stroke="#f1d7ff" stroke-width="7" opacity=".75"/>
-  <path d="m110 112 8 22 22 8-22 8-8 22-8-22-22-8 22-8z" fill="#fff5b8"/>
-  <path d="m400 252 6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="#fff5b8"/>
-  <circle cx="378" cy="99" r="10" fill="#57efff"/>
-  <circle cx="113" cy="287" r="7" fill="#de91ff"/>
+  <path d="M201 238v18M231 238v18" stroke="#22202a" stroke-width="15" stroke-linecap="round"/>
+  <path d="M202 277q25 29 51 0" fill="none" stroke="#22202a" stroke-width="13" stroke-linecap="round"/>
+  <path d="M302 238v18M332 238v18" stroke="#22202a" stroke-width="14" stroke-linecap="round"/>
+  <path d="M301 277q22 25 44 0" fill="none" stroke="#22202a" stroke-width="12" stroke-linecap="round"/>
+  <path d="m93 301 5 15 15 5-15 5-5 15-5-15-15-5 15-5zM406 141l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" fill="#fff8d5"/>
 </svg>

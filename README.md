@@ -1,18 +1,18 @@
 # Gamemode Trainer
 
-A C++ Geode mod for practicing Geometry Dash gamemodes on regular levels.
+A C++ Geode mod with dedicated, built-in Geometry Dash gamemode practice
+courses.
 
 ## Practice
 
-1. Open **Trainer** from the main menu and choose Cube, Ship, Ball, UFO, Wave,
-   Robot, Spider, or Swing.
-2. Select a level that includes the mode you want to practice, then start it.
-   The trainer HUD shows current level percentage, progress while the selected
-   mode is active, health, and trainer points. A level must enter the selected
-   mode to qualify for a practice reward.
-3. You start with five trainer lives. Each death costs one life; completing the
-   level earns a score based on lives remaining. Losing all five ends the run
-   with no reward. Return to the main menu and select Trainer to start over.
+1. Tap the green trainer button at the bottom-right of the main menu.
+2. Tap Cube, Ship, Ball, UFO, Wave, Robot, Spider, or Swing to immediately
+   enter that mode's built-in practice course.
+3. The trainer HUD shows course progress, progress while the selected mode is
+   active, health, and trainer points. You start with five trainer lives;
+   each death costs one life. Completing the course earns a score based on
+   lives remaining. If you lose all five lives, use the game's retry button to
+   restart the course or return to the menu and choose a course again.
 
 Scores award trainer-only points: 100 points gives 200, 70-80 gives 85, 50
 gives 35, and 10-30 gives 20. Scores are based on remaining lives (5/4/3/2/1
@@ -32,7 +32,7 @@ the mod does not change Geometry Dash's orbs, stats, saves, or online records.
    `cmake --build --preset geode` in a terminal).
 
 CMake packages the built mod as a `.geode` file under `build/`. The project
-keeps C++ code in `src/`, mod metadata in `mod.json`, bundled assets in
+keeps C++ code in `src/`, mod metadata in `mod.json`, the menu button art in
 `resources/`, and the Geode mod-list icon in the root `logo.png`. The editable
 icon artwork is in `logo.svg`.
 
