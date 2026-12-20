@@ -22,6 +22,7 @@ constexpr std::array<int, 8> MODE_PORTALS = {
 
 struct TrainerSession {
     int selectedMode = 0;
+    bool classicMode = true;
     int health = 5;
     bool trainerLevel = false;
     bool active = false;
@@ -49,7 +50,7 @@ int practiceRewardForScore(int score) {
     return 0;
 }
 
-GJGameLevel* createTrainerLevel(int mode) {
+GJGameLevel* createTrainerLevel(int mode, bool classicMode) {
     auto* level = GJGameLevel::create();
     if (!level) {
         return nullptr;
@@ -57,17 +58,30 @@ GJGameLevel* createTrainerLevel(int mode) {
 
     level->m_levelName = fmt::format("{} Practice Course", GAME_MODES[mode]);
     level->m_levelType = GJLevelType::Editor;
-    level->m_levelLength = GJGameLevel::getLengthKey(0, false);
+    auto const platformer = !classicMode;
+    level->m_levelLength = GJGameLevel::getLengthKey(0, platformer);
     level->m_levelVersion = 1;
 
-    std::string data = "kA2,0,kA6,1,kA7,1,kA17,1,kA22,1,kA23,0;";
+    std::string data = fmt::format(
+        "kA2,0,kA6,1,kA7,1,kA17,1,kA22,{},kA23,0;",
+        platformer ? 1 : 0
+    );
     int objectCount = 0;
     auto const addObject = [&](int id, int x, int y) {
         fmt::format_to(std::back_inserter(data), "1,{},2,{},3,{};", id, x, y);
         ++objectCount;
     };
 
-    addObject(31, 0, 105);
+    fmt::format_to(
+        std::back_inserter(data),
+        "1,31,2,0,3,135,155,3,36,1,kA2,0,kA3,0,kA8,0,kA4,1,kA9,1,"
+        "kA10,0,kA22,{},kA23,0,kA24,0,kA27,1,kA40,1,kA41,1,kA42,1,"
+        "kA28,0,kA29,0,kA31,1,kA32,1,kA36,0,kA43,0,kA44,0,kA45,1,"
+        "kA33,1,kA34,1,kA35,0,kA37,1,kA38,1,kA39,1,kA19,0,kA26,0,"
+        "kA20,0,kA21,0,kA11,0;",
+        platformer ? 1 : 0
+    );
+    ++objectCount;
 
     if (MODE_PORTALS[mode] != 0) {
         addObject(MODE_PORTALS[mode], 90, 150);
@@ -138,9 +152,11 @@ bool isSelectedMode(PlayerObject* player, int mode) {
 class TrainerPopup : public Popup {
 protected:
     CCLabelBMFont* m_selectedLabel = nullptr;
+    CCMenuItemSpriteExtra* m_classicButton = nullptr;
+    CCMenuItemSpriteExtra* m_platformerButton = nullptr;
 
     bool init() override {
-        if (!Popup::init(360.f, 320.f)) {
+        if (!Popup::init(400.f, 370.f)) {
             return false;
         }
 
@@ -149,7 +165,7 @@ protected:
         m_selectedLabel = CCLabelBMFont::create("", "bigFont.fnt");
         m_selectedLabel->setScale(.45f);
         m_mainLayer->addChildAtPosition(
-            m_selectedLabel, Anchor::Center, ccp(0.f, -75.f)
+            m_selectedLabel, Anchor::Center, ccp(0.f, -108.f)
         );
         this->updateSelectedLabel();
 
@@ -164,19 +180,65 @@ protected:
 
             auto const column = static_cast<int>(i % 3);
             auto const row = static_cast<int>(i / 3);
-            auto const x = (column - 1) * 112.f;
-            auto const y = 72.f - row * 48.f;
+            auto const x = (column - 1) * 120.f;
+            auto const y = 95.f - row * 48.f;
             m_buttonMenu->addChildAtPosition(
                 button, Anchor::Center, ccp(x, y)
             );
         }
+
+        this->updateGameTypeButtons();
+
+        auto startSprite = ButtonSprite::create(
+            "OK - Start Course", "bigFont.fnt", "GJ_button_01.png", .7f
+        );
+        auto startButton = CCMenuItemSpriteExtra::create(
+            startSprite, this, menu_selector(TrainerPopup::onStartCourse)
+        );
+        m_buttonMenu->addChildAtPosition(
+            startButton, Anchor::Center, ccp(0.f, -148.f)
+        );
 
         return true;
     }
 
     void updateSelectedLabel() {
         m_selectedLabel->setString(
-            fmt::format("Selected mode: {}", GAME_MODES[session().selectedMode]).c_str()
+            fmt::format(
+                "Selected: {} | {}",
+                GAME_MODES[session().selectedMode],
+                session().classicMode ? "Classic" : "Platformer"
+            ).c_str()
+        );
+    }
+
+    void updateGameTypeButtons() {
+        auto const addButton = [this](char const* title, bool selected, int tag) {
+            auto sprite = ButtonSprite::create(
+                title, "bigFont.fnt",
+                selected ? "GJ_button_02.png" : "GJ_button_05.png", .62f
+            );
+            auto button = CCMenuItemSpriteExtra::create(
+                sprite, this, menu_selector(TrainerPopup::onSelectGameType)
+            );
+            button->setTag(tag);
+            return button;
+        };
+
+        if (m_classicButton) {
+            m_classicButton->removeFromParentAndCleanup(true);
+        }
+        if (m_platformerButton) {
+            m_platformerButton->removeFromParentAndCleanup(true);
+        }
+
+        m_classicButton = addButton("Classic Mode", session().classicMode, 0);
+        m_platformerButton = addButton("Platformer Mode", !session().classicMode, 1);
+        m_buttonMenu->addChildAtPosition(
+            m_classicButton, Anchor::Center, ccp(-84.f, -65.f)
+        );
+        m_buttonMenu->addChildAtPosition(
+            m_platformerButton, Anchor::Center, ccp(84.f, -65.f)
         );
     }
 
@@ -188,6 +250,20 @@ protected:
 
         session().selectedMode = index;
         this->updateSelectedLabel();
+    }
+
+    void onSelectGameType(CCObject* sender) {
+        auto const tag = static_cast<CCNode*>(sender)->getTag();
+        if (tag != 0 && tag != 1) {
+            return;
+        }
+
+        session().classicMode = tag == 0;
+        this->updateGameTypeButtons();
+        this->updateSelectedLabel();
+    }
+
+    void onStartCourse(CCObject*) {
         this->startSelectedCourse();
     }
 
@@ -201,7 +277,7 @@ protected:
         state.focusSeen = false;
         state.focusPercent = 0.f;
 
-        auto* level = createTrainerLevel(state.selectedMode);
+        auto* level = createTrainerLevel(state.selectedMode, state.classicMode);
         if (!level) {
             state.trainerLevel = false;
             Notification::create(

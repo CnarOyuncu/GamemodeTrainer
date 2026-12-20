@@ -6,12 +6,13 @@ courses.
 ## Practice
 
 1. Tap the green trainer button at the bottom-right of the main menu.
-2. Tap Cube, Ship, Ball, UFO, Wave, Robot, Spider, or Swing to immediately
-   enter that mode's built-in classic practice course. Each course has an
-   explicit Start Position on the opening runway.
-3. Play using the normal on-screen taps (or mouse clicks on desktop); hold
-   where the selected gamemode requires it. Each course starts with a clear
-   runway before its first obstacles.
+2. Select a gamemode and tap **Classic Mode**. The selected game type is
+   highlighted; tap **OK - Start Course** to save it in the generated level
+   and launch the course. Classic Mode is selected by default.
+3. Each course has a Start Position above the opening runway, on top of its
+   first floor block. Play using normal on-screen taps (or mouse clicks on
+   desktop); hold where the selected gamemode requires it. Each course starts
+   with a clear runway before its first obstacles.
 4. The trainer HUD shows course progress, progress while the selected mode is
    active, health, and trainer points. You start with five trainer lives;
    each death costs one life. Completing the course earns a score based on
