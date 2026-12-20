@@ -57,7 +57,7 @@ GJGameLevel* createTrainerLevel(int mode) {
 
     level->m_levelName = fmt::format("{} Practice Course", GAME_MODES[mode]);
     level->m_levelType = GJLevelType::Editor;
-    level->m_levelLength = GJGameLevel::getLengthKey(0, false);
+    level->m_levelLength = GJGameLevel::getLengthKey(0, true);
     level->m_levelVersion = 1;
 
     std::string data = "kA2,0,kA6,1,kA7,1,kA17,1,kA22,1;";
