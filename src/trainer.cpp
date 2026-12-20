@@ -251,7 +251,7 @@ class $modify(GamemodeTrainerMenuLayer, MenuLayer) {
             sprite, this, menu_selector(GamemodeTrainerMenuLayer::onTrainer)
         );
         button->setID("gamemode-trainer-button"_spr);
-        button->setScale(.72f);
+        button->setScale(.34f);
 
         auto menu = CCMenu::create();
         menu->setPosition({
