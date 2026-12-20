@@ -7,8 +7,11 @@ courses.
 
 1. Tap the green trainer button at the bottom-right of the main menu.
 2. Tap Cube, Ship, Ball, UFO, Wave, Robot, Spider, or Swing to immediately
-   enter that mode's built-in platformer practice course.
-3. The trainer HUD shows course progress, progress while the selected mode is
+   enter that mode's built-in classic practice course.
+3. Play using the normal on-screen taps (or mouse clicks on desktop); hold
+   where the selected gamemode requires it. Each course starts with a clear
+   runway before its first obstacles.
+4. The trainer HUD shows course progress, progress while the selected mode is
    active, health, and trainer points. You start with five trainer lives;
    each death costs one life. Completing the course earns a score based on
    lives remaining. If you lose all five lives, use the game's retry button to

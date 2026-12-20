@@ -57,7 +57,7 @@ GJGameLevel* createTrainerLevel(int mode) {
 
     level->m_levelName = fmt::format("{} Practice Course", GAME_MODES[mode]);
     level->m_levelType = GJLevelType::Editor;
-    level->m_levelLength = GJGameLevel::getLengthKey(0, true);
+    level->m_levelLength = GJGameLevel::getLengthKey(0, false);
     level->m_levelVersion = 1;
 
     std::string data = "kA2,0,kA6,1,kA7,1,kA17,1,kA22,1;";
@@ -71,12 +71,12 @@ GJGameLevel* createTrainerLevel(int mode) {
         addObject(MODE_PORTALS[mode], 90, 150);
     }
 
-    for (int x = 15; x <= 3000; x += 30) {
+    for (int x = -285; x <= 3000; x += 30) {
         addObject(1, x, 105);
     }
 
     if (mode == 4) {
-        for (int x = 300, gap = 210; x < 2800; x += 180) {
+        for (int x = 600, gap = 210; x < 2800; x += 180) {
             for (int y = 150; y <= 390; y += 30) {
                 if (y < gap - 30 || y > gap + 30) {
                     addObject(1, x, y);
@@ -85,7 +85,7 @@ GJGameLevel* createTrainerLevel(int mode) {
             gap = gap == 210 ? 330 : 210;
         }
     } else if (mode == 1 || mode == 3 || mode == 7) {
-        for (int x = 300; x < 2800; x += 210) {
+        for (int x = 600; x < 2800; x += 210) {
             addObject(8, x, 135);
             addObject(8, x + 105, 135);
             auto const gapStart = x / 210 % 2 == 0 ? 195 : 285;
@@ -96,7 +96,7 @@ GJGameLevel* createTrainerLevel(int mode) {
             }
         }
     } else {
-        for (int x = 270; x < 2800; x += 180) {
+        for (int x = 600; x < 2800; x += 180) {
             addObject(8, x, 135);
             if ((x / 180) % 2 == 0) {
                 addObject(1, x + 75, 135);
