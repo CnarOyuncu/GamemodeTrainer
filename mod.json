@@ -10,5 +10,10 @@
   "name": "Gamemode Trainer",
   "version": "v1.0.0",
   "developer": "CnarOyuncu",
-  "description": "Practice Geometry Dash gamemodes with a trainer HUD and lives."
+  "description": "Practice Geometry Dash gamemodes with a trainer HUD and lives.",
+  "resources": {
+    "sprites": [
+      "resources/trainer-button.png"
+    ]
+  }
 }
