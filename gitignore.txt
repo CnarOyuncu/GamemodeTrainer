@@ -1,0 +1,4 @@
+/build/
+/cpm-cache/
+/geode-sdk-clone/
+/output/
